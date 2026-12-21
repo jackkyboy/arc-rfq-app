@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Arc RFQ Close</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <div><p class="chain">Arc Mainnet / Aave V4</p><h1>Arc RFQ Close</h1></div>
+      <button id="connect" class="primary">เชื่อม MetaMask</button>
+    </header>
+    <p id="wallet" class="wallet">ยังไม่ได้เชื่อมกระเป๋า</p>
+    <p id="status" role="status">กำลังเปิดแอป…</p>
+
+    <section>
+      <h2>กระเป๋าและสัญญา</h2>
+      <div class="grid">
+        <label>เจ้าของสถานะ <input id="owner" placeholder="0x…" autocomplete="off" spellcheck="false"></label>
+        <label>ผู้ซื้อ <input id="buyer" placeholder="0x…" autocomplete="off" spellcheck="false"></label>
+        <label class="full">ที่อยู่ ArcRfqClose <input id="settlement" placeholder="กรอกที่อยู่เดิม หรือ deploy ใหม่" autocomplete="off" spellcheck="false"></label>
+      </div>
+      <div class="actions">
+        <button id="use-owner">ใช้บัญชีที่เชื่อมเป็นเจ้าของ</button>
+        <button id="use-buyer">ใช้บัญชีที่เชื่อมเป็นผู้ซื้อ</button>
+        <button id="refresh">ตรวจยอดและหนี้</button>
+        <button id="deploy">Deploy สัญญาใหม่</button>
+      </div>
+      <dl id="balances" class="balances" hidden></dl>
+    </section>
+
+    <section>
+      <h2>เปิดสถานะหรือใช้สถานะเดิม</h2>
+      <p>ให้เลือกบัญชีเจ้าของสถานะใน MetaMask หากมีหนี้ USDC และหลักประกันอยู่แล้ว ให้ข้ามไปตั้งสิทธิ์ RFQ</p>
+      <div class="grid">
+        <label>หลักประกัน cirBTC <input id="depositAmount" inputmode="decimal" value="0.0001"></label>
+        <label>ยอดกู้ USDC <input id="borrowAmount" inputmode="decimal" value="1"></label>
+      </div>
+      <div class="actions">
+        <button id="approve-collateral">อนุมัติ cirBTC ให้ Aave</button>
+        <button id="supply">ฝากหลักประกัน</button>
+        <button id="enable-collateral">เปิดใช้หลักประกัน</button>
+        <button id="borrow">กู้ USDC</button>
+      </div>
+    </section>
+
+    <section>
+      <h2>ตั้ง RFQ และปิดหนี้</h2>
+      <div class="grid three">
+        <label>USDC ที่ผู้ซื้อจ่าย <input id="quotePrice" inputmode="decimal" value="1.20"></label>
+        <label>cirBTC ที่ขาย <input id="quoteSize" inputmode="decimal" value="0.000025"></label>
+        <label>หนี้ขั้นต่ำที่ยอมให้ปิด (USDC) <input id="minDebt" inputmode="decimal" value="1"></label>
+        <label>อายุใบเสนอราคา (นาที) <input id="ttl" type="number" min="1" max="1440" value="10"></label>
+      </div>
+      <p class="note">ลงนามเฉพาะราคาที่ตรวจแล้ว เงิน USDC ส่วนที่เหลือหลังชำระหนี้จะกลับไปที่เจ้าของสถานะ</p>
+
+      <div class="step">
+        <h3>เจ้าของสถานะตั้งสิทธิ์</h3>
+        <div class="actions">
+          <button id="enable-giver">เปิด Giver</button>
+          <button id="enable-taker">เปิด Taker</button>
+          <button id="approve-withdraw">อนุมัติถอนตามจำนวนขาย</button>
+        </div>
+      </div>
+      <div class="step">
+        <h3>ผู้ซื้ออนุมัติยอดและเซ็น</h3>
+        <div class="actions">
+          <button id="approve-usdc">อนุมัติ USDC ตามราคา</button>
+          <button id="sign" class="primary">เซ็น RFQ</button>
+          <button id="cancel">ยกเลิก RFQ บนเชน</button>
+        </div>
+      </div>
+      <div class="step">
+        <h3>เจ้าของสถานะตรวจแล้วปิดหนี้</h3>
+        <p id="quote-summary">ยังไม่มี RFQ ที่เซ็นไว้</p>
+        <div class="actions">
+          <button id="preview">จำลองการปิดหนี้</button>
+          <button id="close" class="primary">ส่งคำสั่งปิดหนี้</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="transactions">
+      <h2>ธุรกรรมล่าสุด</h2>
+      <ol id="history" class="history"></ol>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "name": "arc-rfq-app",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node server.mjs",
+    "rfq": "node --experimental-strip-types bot/index.ts",
+    "test:rfq": "node --experimental-strip-types --test bot/*.test.ts"
+  },
+  "dependencies": {
+    "@openzeppelin/contracts": "5.4.0",
+    "esbuild": "0.25.12",
+    "viem": "2.40.3"
+  }
+}

@@ -1,0 +1,15 @@
+node_modules/
+out/
+cache/
+broadcast/
+.serena/
+.env
+.env.*
+*.pem
+*.key
+*.keystore
+*signed*.txt
+research.json
+research-results/
+*.log
+.DS_Store

@@ -1,0 +1,8 @@
+[profile.default]
+solc = "0.8.30"
+evm_version = "cancun"
+libs = ["node_modules"]
+remappings = ["@openzeppelin/contracts/=node_modules/@openzeppelin/contracts/"]
+
+[profile.default.fuzz]
+runs = 1024
